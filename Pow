@@ -1,0 +1,38 @@
+
+class Pow {
+    public double myPow(double x, int n) {
+
+        long power = n;
+
+        // Handle negative power
+        if (power < 0) {
+            x = 1 / x;
+            power = -power;
+        }
+
+        double result = 1.0;
+
+        // Binary Exponentiation
+        while (power > 0) {
+
+            if (power % 2 == 1) {
+                result = result * x;
+            }
+
+            x = x * x;
+            power = power / 2;
+        }
+
+        return result;
+    }
+
+    public static void main(String[] args) {
+
+        Solution obj = new Solution();
+
+        double x = 2.0;
+        int n = 10;
+
+        System.out.println(obj.myPow(x, n));
+    }
+}
